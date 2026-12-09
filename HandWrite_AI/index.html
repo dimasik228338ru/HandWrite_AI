@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HandWrite AI</title>
+<style>
+:root{--bg:#0b1020;--card:#151e35;--txt:#f5f7ff;--muted:#aab5d0;--line:#ffffff20}*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:var(--txt);background:radial-gradient(circle at 15% 0,#30265d,transparent 35%),radial-gradient(circle at 90% 20%,#12454b,transparent 30%),var(--bg);min-height:100vh}body.light{--bg:#f2f4ff;--card:#fff;--txt:#18213b;--muted:#626d89;--line:#17203a20;background:linear-gradient(130deg,#eeeaff,#e4fbf7)}header,main{max-width:1100px;margin:auto;padding:24px}.bar{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:22px}.logo{display:inline-grid;place-items:center;background:linear-gradient(135deg,#8b7cff,#35d6c3);width:40px;height:40px;border-radius:13px;margin-right:8px}button{cursor:pointer;border:0;border-radius:13px;padding:13px 18px;font-weight:bold}.theme{background:var(--card);color:var(--txt);border:1px solid var(--line)}.hero{text-align:center;padding:45px 10px 35px}.eyebrow{color:#49d9c7;font-weight:bold;letter-spacing:2px;font-size:13px}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:16px 0}.grad{background:linear-gradient(90deg,#a99aff,#4ce0ca);color:transparent;background-clip:text}.hero p{max-width:670px;margin:auto;color:var(--muted);font-size:18px;line-height:1.6}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:23px;padding:26px;box-shadow:0 20px 55px #0002}.card h2{margin-top:0}.muted{color:var(--muted);line-height:1.55}.drop{border:2px dashed #8b7cff99;border-radius:18px;padding:30px 15px;text-align:center;min-height:230px;display:grid;place-content:center;cursor:pointer;background:#8b7cff0c}.drop input{display:none}.up{font-size:35px;margin-bottom:12px}.drop img{max-width:100%;max-height:270px;border-radius:12px}.cta{width:100%;margin-top:16px;color:white;background:linear-gradient(100deg,#8172ff,#35cdbd);font-size:16px;padding:16px}.cta:disabled{opacity:.45;cursor:not-allowed}.tip{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}.ico{background:#8b7cff25;border-radius:11px;padding:10px;height:40px}.tip b{display:block;margin-bottom:5px}.tip small{color:var(--muted);line-height:1.4}.results{display:none;margin-top:20px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{padding:16px;background:#8b7cff16;border-radius:14px}.metric b{display:block;font-size:20px;margin-bottom:6px}.advice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.advice div{padding:14px;background:#8b7cff12;border-radius:13px;line-height:1.45}.cta .spin{display:inline-block;width:16px;height:16px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.status{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;line-height:1.45;font-size:14px}.status.show{display:flex;gap:10px;align-items:flex-start}.status.loading{background:#8b7cff18;border:1px solid #8b7cff55}.status.error{background:#ff5c7a18;border:1px solid #ff5c7a66;color:var(--txt)}.status.error b{color:#ff7a93}.status .x{margin-left:auto;background:none;color:var(--muted);padding:0 4px;font-size:18px;line-height:1}.metric b.g-Отлично{color:#3fd9a4}.metric b.g-Хорошо{color:#4ce0ca}.metric b.g-Средний{color:#f3c34d}.metric b.g-Улучшить{color:#ff8a7a}.drop.busy{opacity:.6;pointer-events:none}footer{text-align:center;color:var(--muted);font-size:12px;padding:35px 10px}@media(max-width:750px){.grid{grid-template-columns:1fr}.metrics,.advice{grid-template-columns:1fr}.hero{padding-top:25px}header,main{padding:18px}}
+</style></head><body>
+<header><div class="bar" style="width:100%"><div class="brand"><span class="logo">✍</span>HandWrite <span class="grad">AI</span></div><button class="theme" id="theme">☀️ Светлая тема</button></div></header>
+<main><section class="hero"><div class="eyebrow">✦ УМНЫЙ ПОМОЩНИК ДЛЯ ПИСЬМА</div><h1>Пусть твой почерк<br><span class="grad">станет лучше</span></h1><p>Загрузи фотографию рукописного текста и получи понятные рекомендации, как сделать письмо аккуратнее и разборчивее.</p></section>
+<section class="grid"><div class="card"><h2>Проверь свой почерк</h2><p class="muted">Выбери чёткое фото листа с рукописным текстом.</p><label class="drop" id="drop"><input id="file" type="file" accept="image/*"><div id="placeholder"><div class="up">📤</div><b>Нажми, чтобы загрузить фото</b><p class="muted">или перетащи изображение сюда<br>PNG, JPG, WEBP</p></div><img id="preview" hidden alt="Предпросмотр фото"></label><p class="muted" id="filename">Файл не выбран</p><button class="cta" id="analyze" disabled>✨ Проанализировать почерк</button><div class="status" id="status" role="status" aria-live="polite"></div><p class="muted" style="font-size:12px">Анализ выполняет нейросеть GigaChat. Обычно это занимает 10–30 секунд.</p></div>
+<div class="card"><h2>Что анализирует HandWrite AI?</h2><p class="muted">Только визуальные особенности рукописного текста — без выводов о личности автора.</p>
+<div class="tip"><span class="ico">↗</span><div><b>Наклон букв</b><small>Последовательность наклона букв в строках.</small></div></div>
+<div class="tip"><span class="ico">Aa</span><div><b>Размер и форма</b><small>Сходство букв по высоте и форме.</small></div></div>
+<div class="tip"><span class="ico">↔</span><div><b>Расстояние</b><small>Промежутки между буквами и словами.</small></div></div>
+<div class="tip"><span class="ico">☰</span><div><b>Ровность строк</b><small>Насколько текст держится на одной линии.</small></div></div>
+<div class="tip"><span class="ico">✓</span><div><b>Разборчивость</b><small>Насколько легко прочитать написанное.</small></div></div></div></section>
+<section class="card results" id="results"><h2>Результат анализа <span class="grad">✦</span></h2><p class="muted">Оценка подготовлена нейросетью GigaChat по загруженному фото.</p><div class="metrics"><div class="metric"><b id="m-legibility">—</b><small>Разборчивость</small></div><div class="metric"><b id="m-alignment">—</b><small>Ровность строк</small></div><div class="metric"><b id="m-spacing">—</b><small>Интервалы</small></div></div><h3>Рекомендации</h3><div class="advice" id="advice"></div></section></main>
+<footer>HandWrite AI · Учебный проект · Оцениваются только визуальные характеристики почерка</footer>
+<script>
+const $=s=>document.querySelector(s);
+const file=$('#file'),preview=$('#preview'),placeholder=$('#placeholder'),analyze=$('#analyze'),results=$('#results'),statusBox=$('#status'),drop=$('#drop');
+const BTN_LABEL='✨ Проанализировать почерк',API_URL='/api/analyze-handwriting',NUMS=['①','②','③','④'];
+const PREP_MS=3500;
+let currentFile=null,busy=false,preparing=false,prepTimer=null;
+
+function esc(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showStatus(type,html){statusBox.className='status show '+type;statusBox.innerHTML=html}
+function hideStatus(){statusBox.className='status';statusBox.innerHTML=''}
+function showError(msg){showStatus('error','<span>⚠️</span><div><b>Не удалось проанализировать почерк</b><br>'+esc(msg)+'</div><button class="x" type="button" aria-label="Закрыть">×</button>');statusBox.querySelector('.x').onclick=hideStatus}
+
+function load(f){
+  if(busy)return;
+  if(!f)return;
+  if(!f.type.startsWith('image/')){showError('Выберите файл изображения: PNG, JPG или WEBP.');return}
+  currentFile=f;preview.src=URL.createObjectURL(f);preview.hidden=false;placeholder.hidden=true;
+  $('#filename').textContent=f.name;results.style.display='none';hideStatus();
+  startPreparing();
+}
+
+// После загрузки фото кнопка 3.5 с остаётся заблокированной; новое фото перезапускает таймер.
+function startPreparing(){
+  clearTimeout(prepTimer);preparing=true;
+  analyze.disabled=true;analyze.setAttribute('aria-busy','true');
+  analyze.innerHTML='<span class="spin"></span>Подготовка изображения...';
+  prepTimer=setTimeout(()=>{
+    prepTimer=null;preparing=false;analyze.removeAttribute('aria-busy');
+    if(!busy){analyze.disabled=!currentFile;analyze.innerHTML=BTN_LABEL}
+  },PREP_MS);
+}
+
+// Уменьшаем фото перед отправкой, чтобы запрос был быстрым и укладывался в лимиты.
+async function prepareImage(f){
+  const MAX=2000;
+  try{
+    const bmp=await createImageBitmap(f);
+    const k=Math.min(1,MAX/Math.max(bmp.width,bmp.height));
+    if(k===1&&f.size<3e6&&/^image\/(jpeg|png|webp)$/.test(f.type))return{data:await toDataURL(f),type:f.type,name:f.name};
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bmp,0,0,c.width,c.height);
+    return{data:c.toDataURL('image/jpeg',0.88),type:'image/jpeg',name:f.name.replace(/\.[^.]+$/,'')+'.jpg'};
+  }catch{return{data:await toDataURL(f),type:f.type,name:f.name}}
+}
+function toDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)})}
+
+function setBusy(on){
+  busy=on;analyze.disabled=on||preparing||!currentFile;drop.classList.toggle('busy',on);
+  analyze.innerHTML=on?'<span class="spin"></span>Анализируем почерк…':BTN_LABEL;
+  if(on)showStatus('loading','<span>⏳</span><div><b>Нейросеть изучает ваш почерк</b><br><span class="muted">Загружаем фото и ждём ответ GigaChat. Это может занять до 30 секунд.</span></div>');
+}
+
+function setGrade(id,val){const el=$(id);el.textContent=val||'—';el.className=val?'g-'+val:''}
+function render(d){
+  setGrade('#m-legibility',d.legibility);setGrade('#m-alignment',d.alignment);setGrade('#m-spacing',d.spacing);
+  const recs=(d.recommendations||[]).slice(0,4);
+  $('#advice').innerHTML=recs.map((r,i)=>'<div><b>'+NUMS[i]+' '+esc(r.title)+'</b><br>'+esc(r.description)+'</div>').join('');
+  results.style.display='block';results.scrollIntoView({behavior:'smooth'});
+}
+
+async function runAnalysis(){
+  if(!currentFile||busy||preparing)return;
+  setBusy(true);
+  try{
+    const img=await prepareImage(currentFile);
+    const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),90000);
+    let res;
+    try{res=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:img.data,mimeType:img.type,filename:img.name}),signal:ctrl.signal})}
+    finally{clearTimeout(t)}
+    let data=null;try{data=await res.json()}catch{}
+    if(!res.ok||!data||data.error){
+      const fallback=res.status===413?'Изображение слишком большое. Попробуйте фото меньшего размера.':res.status>=500||res.status===0?'Сервис анализа временно недоступен. Попробуйте позже.':'Не удалось обработать запрос.';
+      throw new Error(data?.error||fallback);
+    }
+    hideStatus();render(data);
+  }catch(e){
+    showError(e.name==='AbortError'?'Сервер слишком долго не отвечает. Попробуйте ещё раз чуть позже.':e instanceof TypeError?'Нет соединения с сервером. Проверьте интернет и попробуйте снова.':e.message);
+  }finally{setBusy(false)}
+}
+
+file.addEventListener('change',()=>load(file.files[0]));
+analyze.addEventListener('click',runAnalysis);
+$('#theme').onclick=()=>{document.body.classList.toggle('light');$('#theme').textContent=document.body.classList.contains('light')?'🌙 Тёмная тема':'☀️ Светлая тема'};
+drop.addEventListener('dragover',e=>e.preventDefault());drop.addEventListener('drop',e=>{e.preventDefault();load(e.dataTransfer.files[0])});
+</script></body></html>
